@@ -230,7 +230,7 @@ button:disabled{opacity:.55;cursor:wait}
 <dialog id="postcard" aria-label="Christmas card">
 <button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
 <img id="photo" alt="Your Christmas card">
-<a class="gold" id="save" download="HC-Package-Lisa-Christmas-Card.png">Save Card</a>
+<a class="gold" id="save" download="Christmas-Snow-Globe-Card.png">Save Card</a>
 <small>On a phone, you can also press and hold the card to save it.</small>
 </dialog>
 <dialog id="surprise" aria-label="A gift under the tree">
@@ -1547,16 +1547,13 @@ function postcard(){
    for(let q of [24]){
     c.strokeStyle='#ffde9190';c.lineWidth=.9;c.strokeRect(q,q,w-q*2,h-q*2)
    }
-   c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';
-   c.font='italic 40px Georgia,"Times New Roman",serif';
-   const signature='HC Package- Lisa', span=min(214,c.measureText(signature).width*.5);
-   c.save();c.shadowColor='#001432';c.shadowBlur=9;
-   c.fillText(signature,400,69,428);c.restore();
-   for(let a of [-1,1]){
-     star(400+a*(span+23),68,9,ink);
-     const x1=400+a*(span+39),x2=400+a*291;
-     poly([x1,68,x2,68],null,linear(x1,68,x2,68,ink,'#ffde9100'),1.1)
-   }
+   // Use the same Christmas-tree emblem shown in the page's upper-left corner.
+   // The personal/company text is intentionally omitted from the saved card.
+   c.save();c.translate(380,39);c.scale(1,1);
+   c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=1.35;
+   c.lineJoin='round';c.lineCap='round';
+   const tree=new Path2D('M20 1q.8 7 7 8-6.2 1-7 8-.8-7-7-8 6.2-1 7-8 M17 15q-3 6-8 9 7-1 13-5m1-4q3 6 8 9l-5-.5M13 25Q9 31 5 33q10-1 20-8m3 1q3 5 7 7l-6-1M10 34q-3 5-9 8 15-1 27-11M13 42q9-2 17-7 4 5 9 7l-10-1M20 42v6M15 48h10M4 14v6m-3-3h6m27-6v5m-2.5-2.5h5');
+   c.shadowColor='#001432';c.shadowBlur=9;c.stroke(tree);c.fill(tree);c.restore();
    const message=wishText||'May snow fall softly in your dreams tonight.';
    // Balance English phrases without splitting words. Long unbroken text wraps by grapheme.
    const segments=msg=>typeof Intl.Segmenter==='function'
